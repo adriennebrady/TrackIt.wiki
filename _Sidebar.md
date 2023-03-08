@@ -1,4 +1,4 @@
 * [Home](https://github.com/evaeia/TrackIt/wiki)
 * Usage
-  * Bullet 2a
+  * [Backend API Documentation](https://github.com/evaeia/TrackIt/wiki/Backend-API-Documentation)
   * Bullet 2b
