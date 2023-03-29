@@ -133,3 +133,22 @@ The Confirm Dialog component template contains a title, a message, and two butto
 ### Example usage:
 
 `<button mat-raised-button color="warn" (click)="openConfirmDialog()">Delete Item</button>`
+
+
+# Dialog Component
+The DialogComponent is a reusable component used to create a dialog window that allows the user to add containers. It is used in the application to provide a form for adding a new container to the inventory.
+
+### Inputs
+The DialogComponent takes in the following inputs:
+
+**data**: An object containing the name and description properties, used to prepopulate the form with existing data.
+### Outputs
+The DialogComponent emits the following outputs:
+
+`onNoClick()`: This method is called when the user clicks the cancel button or closes the dialog.
+### Template
+The template for the DialogComponent includes the following:
+
+* mat-dialog-title: Displays the title of the dialog.
+* mat-dialog-content: Displays the form fields for the container's name and description.
+* mat-dialog-actions: Displays the actions that the user can take, including the cancel and save buttons.
