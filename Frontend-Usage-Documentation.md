@@ -54,3 +54,82 @@ Use this component by importing it and passing an Item object and its index as i
 * Count: The number of items in the container.  
 
 **index**: The index of the item in the array.
+
+# Container Card Page Component
+The Container Card Page Component is an Angular component that provides the functionality for displaying a container and its associated inventory. This component displays a toolbar with a logo, sign-out button, and navigation buttons. It also displays the container name and provides a search bar for filtering items. Additionally, users can add items or containers and edit the container name.
+
+### Features
+The Container Card Page Component has the following features:
+
+* Displaying container and associated inventory
+* Toolbar with navigation buttons and search bar
+* Adding items or containers
+* Editing container name
+### Usage
+The Container Card Page Component is used as follows:
+
+`<app-container-card-page></app-container-card-page>`
+### Dependencies
+The Container Card Page Component depends on the following Angular modules:
+
+* MatToolbarModule
+* MatButtonModule
+* MatIconModule
+* MatGridListModule
+* MatFormFieldModule
+* MatInputModule
+* MatDialogModule
+* HttpClientModule
+* ActivatedRoute
+* Router
+* ChangeDetectorRef
+* AuthService
+* Location
+
+
+### Inputs
+**container**: Container: The container to display  
+**index**: number: The index of the container
+
+
+### Methods
+`backClicked()`: Navigates back to the previous page.  
+`logOut()`: Logs the user out of the application.  
+`getInventory()`: Retrieves the inventory for the container.  
+`createContainer(newName: string)`: Creates a new container with the given name.
+
+# Home Component
+The HomeComponent displays the home page of the application. It consists of a toolbar with navigation links and a content section containing a title, a description, and a call-to-action button. The component uses the AuthService service to determine whether a user is logged in or not and displays different toolbar options depending on the user's authentication status.
+
+### Functionality
+The HomeComponent has the following functionality:
+
+* Checks whether the user is logged in or not using the loggedIn() method of the AuthService.
+* Displays a toolbar with navigation links and a call-to-action button.
+* If the user is logged in, the toolbar displays options to sign out and access the user's inventory.
+* If the user is not logged in, the toolbar displays options to login or sign up.
+* Displays a title and a description in the content section.
+* Displays a call-to-action button that directs the user to the sign-up page.
+### Usage
+To use the HomeComponent, add the following selector to the HTML template:
+
+`<app-home></app-home>`
+
+
+# Confirm Dialog Component
+The Confirm Dialog component is a dialog box that displays a confirmation message to the user before proceeding with a critical action, such as deleting data. It is implemented using Angular Material Dialog and allows the user to either confirm or cancel the action.
+
+### Usage
+To use the Confirm Dialog component, import it into your module and include it in your component. Then, use the MatDialog service to open the dialog and pass the required data as input to the component.
+
+### Component Properties
+The Confirm Dialog component has two properties:
+
+* dialogRef: A reference to the dialog box itself.
+* data: The data passed to the dialog box, which includes the name of the item being deleted.
+### Template
+The Confirm Dialog component template contains a title, a message, and two buttons: a "Cancel" button and a "Delete" button. The "Cancel" button dismisses the dialog without performing the action, while the "Delete" button confirms the action and closes the dialog.
+
+### Example usage:
+
+`<button mat-raised-button color="warn" (click)="openConfirmDialog()">Delete Item</button>`
