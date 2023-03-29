@@ -222,3 +222,33 @@ The Inventory Page Component is an Angular component that displays a list of con
 * `openRenameDialog(index: number)`: Opens the rename dialog when a container's name is clicked.
 * `renameContainer(index: number, newName: string)`: Sends a HTTP PUT request to the backend API to rename the container at the specified index.
 * `onSubmit()`: Navigates to the search page and passes the search query as a query parameter.
+
+
+# Login Page Component
+The LoginPageComponent is an Angular component that represents the login page of the application. It allows users to enter their username and password to log in to the system. The component is responsible for validating the user's credentials and redirecting them to the appropriate page based on their login status.
+
+### Dependencies
+The LoginPageComponent has the following dependencies:
+
+**AuthService**: This service provides authentication functionality and allows the component to validate user credentials.
+
+**Router**: This service provides navigation functionality and allows the component to redirect users to the appropriate page after login.
+
+### Properties
+The LoginPageComponent has the following properties:
+
+**username**: A string that represents the user's username.
+
+**password**: A string that represents the user's password.
+
+### Methods
+The LoginPageComponent has the following methods:
+
+`onSubmit()`: This method is called when the user submits their login information. It validates the user's credentials and redirects them to the appropriate page based on their login status.
+### Template
+The LoginPageComponent template includes a login form with the following fields:
+
+* Username input field
+* Password input field
+* Submit button
+It also includes a navigation bar at the top of the page with links to the home page, about page, and sign-up page.
