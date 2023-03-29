@@ -252,3 +252,41 @@ The LoginPageComponent template includes a login form with the following fields:
 * Password input field
 * Submit button
 It also includes a navigation bar at the top of the page with links to the home page, about page, and sign-up page.
+
+# Search Item Component
+The Search Item Component is a reusable Angular component that displays information about an inventory item, including its name and location.
+
+### Inputs
+**item**: An object that represents the item being displayed, with properties including ItemID, User, ItemName, LocID, and Count.
+**index**: An optional index number used to uniquely identify the component instance when it is used in a list or array.
+
+### Methods
+`ngOnInit()`: A lifecycle hook that initializes the component and calls the getContainerName() method.
+`getContainerName()`: Makes a GET request to the server to retrieve the name of the container where the item is located using the LocID property of the item object.
+### Template
+The template for this component consists of a material card that displays the ItemName and locationName properties of the item object. The locationName is obtained by calling the getContainerName() method to fetch the container name from the server.
+
+# Search Component
+The Search Component is an Angular component that provides search functionality for items in a user's inventory. It allows users to search for items by name and displays the search results in a grid format.
+
+### Features
+* Search for items by name
+* Display search results in a grid format
+
+### Dependencies
+* @angular/core
+* @angular/router
+* @angular/common/http
+* @angular/common
+* @angular/material
+
+### Properties
+* query: The search query entered by the user.
+* queryValue: The current value of the search query.
+* results: An array of search results.
+### Methods
+`ngOnInit()`: Initializes the component and checks if a search query was passed as a query parameter.
+`onSubmit()`: Submits the search query and navigates to the search page.
+`backClicked()`: Navigates back to the previous page.
+`logOut()`: Logs out the user.
+`search()`: Performs a search for items based on the search query.
