@@ -285,8 +285,41 @@ The Search Component is an Angular component that provides search functionality 
 * queryValue: The current value of the search query.
 * results: An array of search results.
 ### Methods
-`ngOnInit()`: Initializes the component and checks if a search query was passed as a query parameter.
-`onSubmit()`: Submits the search query and navigates to the search page.
-`backClicked()`: Navigates back to the previous page.
-`logOut()`: Logs out the user.
-`search()`: Performs a search for items based on the search query.
+* `ngOnInit()`: Initializes the component and checks if a search query was passed as a query parameter.
+* `onSubmit()`: Submits the search query and navigates to the search page.
+* `backClicked()`: Navigates back to the previous page.
+* `logOut()`: Logs out the user.
+* `search()`: Performs a search for items based on the search query.
+
+# Sign Up Page Component
+The SignUpPageComponent is an Angular component that allows users to sign up for the application. It consists of a form that takes in the user's desired username, password, and password confirmation. When the form is submitted, the onSubmit() method is called. If the passwords entered do not match, an error message is logged and the submission is halted. If the submission is successful, the user is redirected to the inventory page.
+
+The component also contains a toolbar with links to the home, about, and login pages, as well as a button to navigate to the sign-up page.
+
+### Properties
+* username: string: A string representing the user's desired username.
+* password: string: A string representing the user's desired password.
+* password_confirmation: string: A string representing the user's password confirmation.
+### Methods
+`onSubmit()`: Called when the form is submitted. Checks if the entered passwords match and submits the user data to the server for sign-up. Redirects to the inventory page upon successful sign-up.
+
+# Auth Guard
+This component is an Angular service that implements the CanActivate interface to prevent unauthenticated users from accessing specific routes. It checks if the user is authenticated by calling the isAuthenticated() method of the AuthService. If the user is not authenticated, it redirects them to the login page and stores the current URL for redirection after successful login.
+
+This component uses the HttpClient to send HTTP requests to the server for user authentication. If the server responds with a valid token, the user is authenticated, and the token is stored in the local storage for future use. If the user tries to access a route that requires authentication without being logged in, this component routes them to the login page.
+
+# Auth Service
+The Auth Service is responsible for handling user authentication and authorization.
+
+### Properties
+* isLoggedIn: a boolean indicating whether a user is currently logged in or not
+* token: a string representing the authentication token for the current user
+* rootloc: a number representing the root location of the current user
+* redirectUrl: a string representing the URL the user will be redirected to after logging in
+### Methods
+* `signup(user: newUser)`: Observable<boolean> - registers a new user with the system and returns an Observable that resolves to a boolean indicating whether the signup was successful or not
+* `login(user: user)` - logs a user into the system
+* `loginSuccess()` - sets the isLoggedIn property to true
+* `logout()` - logs a user out of the system
+* `isAuthenticated()`: boolean - returns a boolean indicating whether a user is currently authenticated or not
+* `getToken()`: string - returns the current authentication token for the user
