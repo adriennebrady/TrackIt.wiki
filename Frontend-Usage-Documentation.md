@@ -152,3 +152,19 @@ The template for the DialogComponent includes the following:
 * mat-dialog-title: Displays the title of the dialog.
 * mat-dialog-content: Displays the form fields for the container's name and description.
 * mat-dialog-actions: Displays the actions that the user can take, including the cancel and save buttons.
+
+
+# InvContainer Component
+The InvContainerComponent is a child component of InventoryPageComponent in an Angular application. It takes in a container object with LocID, Name, and ParentID properties as input, and displays them in a Material Card UI.
+
+### Properties
+**container**: An object that contains the properties LocID, Name, and ParentID. It is passed as an input to the component.
+
+**index**: A number representing the index of the container in the parent array. It is passed as an input to the component.
+
+### Methods
+`deleteContainer(index: number)`: Method that opens a confirm dialog box to delete the container. It takes the index of the container as an input.
+
+`seeInside(id: number)`: Method that sets the containerName in the session storage and navigates to the container's inside view. It takes the LocID of the container as an input.
+
+`renameContainer(index: number)`: Method that opens a rename dialog box to rename the container. It takes the index of the container as an input.
