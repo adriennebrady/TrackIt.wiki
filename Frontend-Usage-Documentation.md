@@ -168,3 +168,57 @@ The InvContainerComponent is a child component of InventoryPageComponent in an A
 `seeInside(id: number)`: Method that sets the containerName in the session storage and navigates to the container's inside view. It takes the LocID of the container as an input.
 
 `renameContainer(index: number)`: Method that opens a rename dialog box to rename the container. It takes the index of the container as an input.
+
+# Item Dialog Component
+The Item Dialog Component is a dialog box that allows the user to add an item to a container. It displays a form with two fields: name and count. The user can enter the name and count of the item they want to add, and then click the "Save" button to add it to the container.
+
+### Inputs
+**data**: an object containing the initial values of the name and count fields in the form.
+### Methods
+`onNoClick()`: a method that closes the dialog box when the "Cancel" button is clicked.
+### Template
+The template of this component displays a form with two fields for the name and count of the item. It also has a "Cancel" button and a "Save" button. When the user clicks the "Save" button, the dialog box is closed and the data entered in the form is returned to the calling component.
+
+# Rename Dialog Component
+The Rename Dialog Component is responsible for displaying a dialog box that allows the user to rename an item.
+
+### Properties
+This component has the following properties:
+
+**data**: an object that contains the name of the item to be renamed.
+### Methods
+This component has the following methods:
+
+`cancel()`: closes the dialog box without renaming the item.
+`rename()`: renames the item and closes the dialog box.
+### Template
+The template for this component includes a form with a single input field where the user can enter the new name for the item. The dialog box also includes a Cancel button, which closes the dialog box without renaming the item, and a Rename button, which renames the item and closes the dialog box.
+
+# Inventory Page Component
+The Inventory Page Component is an Angular component that displays a list of containers and their items in a user's inventory. This component interacts with a backend API using HTTP requests to retrieve, create, rename, and delete containers.
+
+### Functionality
+* Displays a list of containers and their items in a user's inventory.
+* Allows users to create new containers by clicking on the "Create Container" button.
+* Allows users to rename a container by clicking on the container's name and entering a new name in the rename dialog.
+* Allows users to delete a container by clicking on the trash icon next to the container's name.
+* Allows users to search for specific items in their inventory by entering a search query in the search bar.
+### Dependencies
+* @angular/core
+* @angular/material/dialog
+* ../auth.service
+* @angular/common/http
+* @angular/router
+### Interfaces
+**Item**: Defines the structure of an inventory item.
+**Container**: Defines the structure of a container.
+### Methods
+* `getInventory()`: Retrieves the user's inventory from the backend API and updates the containers array.
+* `createContainer(newName: string)`: Sends a HTTP POST request to the backend API to create a new container with the specified name.
+* `logOut()`: Logs the user out of the application.
+* `openDialog()`: Opens the create container dialog when the "Create Container" button is clicked.
+* `removeContainer(index: number)`: Sends a HTTP DELETE request to the backend API to delete the container at the specified index.
+* `openConfirmDialog(index: number)`: Opens the confirmation dialog when the trash icon next to a container's name is clicked.
+* `openRenameDialog(index: number)`: Opens the rename dialog when a container's name is clicked.
+* `renameContainer(index: number, newName: string)`: Sends a HTTP PUT request to the backend API to rename the container at the specified index.
+* `onSubmit()`: Navigates to the search page and passes the search query as a query parameter.
